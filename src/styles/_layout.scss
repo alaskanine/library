@@ -1,0 +1,14 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.app {
+  min-height: 100dvh;
+}
+
+.content {
+  max-width: 1264px; // 1200px контенту + відступи
+  margin: 0 auto;
+  padding: 28px 32px 48px;
+
+  @include mobile { padding: 20px 16px 40px; }
+}

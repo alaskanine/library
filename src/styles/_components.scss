@@ -1,0 +1,177 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.page-title { font-size: clamp(26px, 3vw, 34px); }
+
+.section-title { margin-top: 36px; font-size: 22px; }
+
+.lead {
+  max-width: 760px;
+  color: $muted;
+  font-size: 17px;
+}
+
+// Кнопки
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  color: $text;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  background: $accent;
+  border: 1px solid $accent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: color-mix(in srgb, $accent 80%, #000); }
+
+  &:disabled {
+    color: $muted;
+    background: $bg;
+    border-color: $border;
+    cursor: not-allowed;
+  }
+
+  &--ghost {
+    color: $primary;
+    background: transparent;
+
+    &:hover { background: $primary-light; }
+  }
+
+  &--block { width: 100%; }
+}
+
+// Поля форм
+.input {
+  min-width: 0;
+  padding: 10px 14px;
+  color: $text;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 10px;
+
+  &:focus { border-color: $primary; outline: none; }
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+
+  &__field {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &__hint { margin: 0; color: $muted; font-size: 13px; }
+
+  &__error {
+    margin: 0;
+    padding: 10px 12px;
+    color: $danger;
+    background: rgba($danger, 0.08);
+    border-radius: 8px;
+  }
+}
+
+// Статус наявності
+.badge {
+  display: inline-block;
+  width: fit-content;
+  margin: 0;
+  padding: 3px 10px;
+  font-size: 13px;
+  border-radius: 999px;
+
+  &--ok { color: $success; background: rgba($success, 0.12); }
+  &--busy { color: $danger; background: rgba($danger, 0.1); }
+  &--mine { color: #8a6420; background: rgba($accent, 0.18); }
+}
+
+// Стани завантаження / помилки / порожньо
+.status {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 48px 16px;
+  color: $muted;
+  text-align: center;
+
+  &__title { color: $text; font-size: 22px; }
+
+  &--error .status__title { color: $danger; }
+}
+
+// Модальне вікно
+.modal {
+  width: calc(100% - 32px);
+  max-width: 440px;
+  padding: 0;
+  border: 0;
+  border-radius: $radius;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+  &::backdrop {
+    background: rgba(20, 25, 25, 0.55);
+    backdrop-filter: blur(3px);
+  }
+
+  &__body { padding: 20px 24px 24px; }
+
+  &__head {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  &__title { margin: 0; font-size: 22px; }
+
+  &__close {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    color: $muted;
+    background: $bg;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  &__lead { margin-bottom: 16px; }
+}
+
+// Пагінація
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 28px;
+
+  button {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    color: $text;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 10px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { border-color: $primary; }
+
+    &.is-active {
+      color: $text;
+      background: $accent;
+      border-color: $accent;
+    }
+
+    &:disabled { opacity: 0.4; cursor: not-allowed; }
+  }
+}

@@ -1,0 +1,204 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.header {
+  position: sticky; // шапка лишається зверху під час прокрутки сторінки
+  top: 0;
+  z-index: 30;
+}
+
+.slider {
+  position: relative;
+  height: clamp(130px, 26vh, 260px);
+  overflow: hidden;
+  background: $primary-dark;
+
+  @include mobile { height: 115px; }
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease;
+
+    &.is-active { opacity: 1; }
+  }
+
+  &__overlay {
+    align-items: center;
+    text-align: center;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 clamp(16px, 6vw, 80px);
+    color: $text;
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    color: $text;
+    font-size: 26px;
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.7);
+    border: 0;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+
+    &:hover { background: #fff; }
+    &--prev { left: 12px; }
+    &--next { right: 12px; }
+
+    @include mobile { display: none; }
+  }
+}
+
+.header__title {
+  margin: 0 0 4px;
+  font: 700 clamp(20px, 3.4vw, 40px) / 1.15 $font-heading;
+}
+.slider__caption {
+  max-width: 560px;
+  font-weight: 600;
+  margin: 0;
+  font-size: clamp(14px, 1.6vw, 19px);
+
+  @include mobile { font-size: 13px; }
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 0 24px;
+  background: $primary-light;
+
+  @include mobile { padding: 6px 12px; }
+
+  &__burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    color: $text;
+    font-size: 22px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    @include mobile { display: block; }
+  }
+
+  &__list {
+    display: flex;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include mobile {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      display: none;
+      flex-direction: column;
+      max-height: 70vh;
+      overflow-y: auto;
+      padding: 8px 0;
+      background: $primary-light;
+
+      &.is-open { display: flex; }
+    }
+  }
+
+  &__item {
+    position: relative;
+
+    // вертикальна лінія між пунктами меню
+    & + & { border-left: 1px solid rgba(0, 0, 0, 0.15); }
+
+    @include mobile {
+      & + & { border-top: 1px solid rgba(0, 0, 0, 0.15); border-left: 0; }
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: 14px 20px;
+    color: $text;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover,
+    &.active { color: $primary; font-weight: 600; }
+
+    .has-submenu > &::after { content: ' ▾'; font-size: 12px; }
+  }
+
+  &__submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    margin: 0;
+    padding: 8px 0;
+    list-style: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: 0.15s ease;
+    @include card;
+
+    .nav__item:hover > &,
+    .nav__item:focus-within > & {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+
+    @include mobile {
+      position: static;
+      padding: 0 0 8px;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+  }
+
+  &__sublink {
+    display: block;
+    padding: 8px 18px;
+    color: $text;
+    text-decoration: none;
+
+    &:hover,
+    &.active { color: $primary; background: $primary-light; }
+
+    @include mobile {
+      padding-left: 36px;
+      color: $muted;
+
+      &:hover,
+      &.active { color: $primary; background: none; }
+    }
+  }
+}
+
+// на планшеті пунктів менше місця — зменшуємо відступи
+@include tablet {
+  .nav__link { padding: 14px 12px; }
+}

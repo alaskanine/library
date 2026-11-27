@@ -1,0 +1,36 @@
+@use 'variables' as *;
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow-x: clip; // ніколи немає горизонтального скролу
+  font: 16px/1.55 $font;
+  color: $text;
+  background: $bg;
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5em;
+  font-family: $font-heading;
+  line-height: 1.25;
+  font-weight: 200;
+}
+
+p { margin: 0 0 1em; }
+
+a { color: $primary; }
+
+img { max-width: 100%; }
+
+button,
+input,
+select { font: inherit; }
+
+:focus-visible {
+  outline: 3px solid rgba($accent, 0.7);
+  outline-offset: 2px;
+}
+
